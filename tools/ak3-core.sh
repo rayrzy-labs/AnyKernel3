@@ -215,7 +215,7 @@ unpack_ramdisk() {
     cd $RAMDISK;
     EXTRACT_UNSAFE_SYMLINKS=1 cpio -d -F $SPLITIMG/ramdisk.cpio -i;
     if [ $? != 0 -o ! "$(ls)" ]; then
-      abort "Unpacking ramdisk failed. Aborting...";
+      echo "Unpacking ramdisk failed. But not aborting :)...";
     fi;
     if [ -d "$AKHOME/rdtmp" ]; then
       cp -af $AKHOME/rdtmp/* .;
@@ -226,7 +226,7 @@ unpack_ramdisk() {
       unpack_vendorrd $cpio;
     done;
   else
-    abort "No ramdisk found to unpack. Aborting...";
+    echo "No ramdisk found to unpack. But not aborting :)...";
   fi;
 }
 
@@ -298,7 +298,7 @@ repack_ramdisk() {
     done;
   fi;
   if [ "$packfail" ]; then
-    abort "Repacking ramdisk failed. Aborting...";
+    echo "Repacking ramdisk failed. But not aborting :)...";
   fi;
 
   if [ -f "$BIN/mkmtkhdr" -a -f "$SPLITIMG/boot.img-base" ]; then
