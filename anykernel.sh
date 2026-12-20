@@ -53,4 +53,4 @@ else
 fi
 
 flash_boot; # use flash_boot to skip ramdisk repack, e.g. for devices with init_boot ramdisk
-flash_dtbo;
+flash_generic dtbo;
